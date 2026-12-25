@@ -20,6 +20,8 @@ def validate(text: str) -> str:
         raise ValueError(f"entry must be 1..1000 chars, got {len(text)}")
     if not text.strip():
         raise ValueError("entry must not be whitespace-only")
+    if "1 of 3 days" not in text or "Day 1" not in text:
+        raise ValueError("entry must contain the day stamp")
     return text
 
 
